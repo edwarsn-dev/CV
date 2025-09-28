@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mi Página Web</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .section { display: none; }
+    .section.active { display: block; }
+  </style>
 </head>
 <body>
 
@@ -17,30 +21,65 @@
       </button>
       <div class="collapse navbar-collapse" id="menuNav">
         <ul class="navbar-nav ms-auto">
-          <li class="nav-item">
-            <a class="nav-link" href="about.html">Sobre mí</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="resume.html">Currículum</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="contact.html">Contacto</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="projects.html">Proyectos</a>
-          </li>
+          <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('inicio')">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('about')">Sobre mí</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('resume')">Currículum</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('contact')">Contacto</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('projects')">Proyectos</a></li>
         </ul>
       </div>
     </div>
   </nav>
 
-  <!-- Contenido principal -->
+  <!-- Secciones -->
   <div class="container mt-4">
-    <h1>Bienvenido a mi página web</h1>
-    <p>Esta página está diseñada con Bootstrap usando el enfoque Mobile First.</p>
+    <div id="inicio" class="section active">
+      <h1>Bienvenido</h1>
+      <p>Esta es la página principal diseñada con Bootstrap y Mobile First.</p>
+    </div>
+
+    <div id="about" class="section">
+      <h1>Sobre mí</h1>
+      <p>Soy un desarrollador web apasionado por la tecnología y el diseño. Me encanta crear experiencias digitales funcionales y atractivas.</p>
+    </div>
+
+    <div id="resume" class="section">
+      <h1>Currículum</h1>
+      <ul>
+        <li><strong>Educación:</strong> Ingeniería en Sistemas - Universidad XYZ</li>
+        <li><strong>Experiencia:</strong> Desarrollador Frontend en Empresa ABC</li>
+        <li><strong>Habilidades:</strong> HTML, CSS, JavaScript, Bootstrap</li>
+      </ul>
+    </div>
+
+    <div id="contact" class="section">
+      <h1>Contacto</h1>
+      <ul>
+        <li>Email: ejemplo@correo.com</li>
+        <li>Teléfono: +504 1234-5678</li>
+        <li>LinkedIn: <a href="#">linkedin.com/in/mi-perfil</a></li>
+      </ul>
+    </div>
+
+    <div id="projects" class="section">
+      <h1>Proyectos</h1>
+      <ul>
+        <li><strong>Portfolio personal:</strong> Sitio web con Bootstrap y animaciones CSS.</li>
+        <li><strong>App de tareas:</strong> Aplicación web para gestionar tareas con JavaScript.</li>
+        <li><strong>Blog técnico:</strong> Blog sobre desarrollo web y programación.</li>
+      </ul>
+    </div>
   </div>
 
-  <!-- Scripts de Bootstrap -->
+  <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function showSection(id) {
+      document.querySelectorAll('.section').forEach(section => {
+        section.classList.remove('active');
+      });
+      document.getElementById(id).classList.add('active');
+    }
+  </script>
 </body>
 </html>
